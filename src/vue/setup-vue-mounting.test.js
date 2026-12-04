@@ -1,19 +1,25 @@
-import { describe, expect, test, vi } from "vite-plus/test";
+import { describe, expect, test } from "vite-plus/test";
 import { defineComponent, h } from "vue";
 import { createMount } from "./create-mount.js";
 import { setupVueMounting } from "./setup-vue-tests.js";
 
 describe("setupVueMounting", () => {
-	// Track whether the alias registers wrapper cleanup after each test.
-	const unmounted = vi.fn();
+	// Counts component unmounts across tests. This is a plain counter because
+	// Vitest 5 clears mock call history between tests.
+	let unmountCount = 0;
 
 	setupVueMounting();
 
 	test("the alias installs lookups and matchers", () => {
 		const mount = createMount(
 			defineComponent({
-				// Records when the mounted component is removed.
-				unmounted,
+				/**
+				 * Counts each removal so the next test can check the cleanup
+				 * ran.
+				 */
+				unmounted() {
+					unmountCount += 1;
+				},
 				/**
 				 * Renders an element for the alias lookup and matcher checks.
 				 *
@@ -35,6 +41,6 @@ describe("setupVueMounting", () => {
 	});
 
 	test("the alias unmounts wrappers after each test", () => {
-		expect(unmounted).toHaveBeenCalledOnce();
+		expect(unmountCount).toBe(1);
 	});
 });
