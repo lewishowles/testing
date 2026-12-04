@@ -1,5 +1,5 @@
 import { RouterLinkStub, mount, shallowMount } from "@vue/test-utils";
-import { mergeMountOptions, normaliseMountOptions } from "../shared/create-mount-options.js";
+import { mergeMountOptions, normaliseMountOptions } from "#shared/create-mount-options.js";
 import { createStubs } from "./create-stubs.js";
 
 // All wrappers mounted during a test run, used to clean up after each test.

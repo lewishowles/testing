@@ -1,4 +1,4 @@
-import { mergeMountOptions, normaliseMountOptions } from "../shared/create-mount-options.js";
+import { mergeMountOptions, normaliseMountOptions } from "#shared/create-mount-options.js";
 
 /**
  * Creates a mount function for a Playwright component test. When a call passes
