@@ -1,4 +1,4 @@
-import { vi } from "vite-plus/test";
+import { vi } from "vitest";
 
 /**
  * Spies on the given console methods and suppresses their output, returning the

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vitest";
 import { getActivePinia } from "pinia";
 import { setupPinia } from "./setup-pinia.js";
 

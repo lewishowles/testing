@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { afterEach, describe, expect, test } from "vite-plus/test";
+import { afterEach, describe, expect, test } from "vitest";
 import { defineComponent, h } from "vue";
 import { cleanupMountedWrappers, createMount } from "./create-mount.js";
 import { createStubs } from "./create-stubs.js";

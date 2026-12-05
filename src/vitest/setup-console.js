@@ -1,4 +1,4 @@
-import { afterEach, beforeEach } from "vite-plus/test";
+import { afterEach, beforeEach } from "vitest";
 import { mockConsole } from "./mock-console.js";
 
 /**

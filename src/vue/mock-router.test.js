@@ -1,5 +1,5 @@
 import { computed } from "vue";
-import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import {
 	mockRoute,
 	mockRouter,

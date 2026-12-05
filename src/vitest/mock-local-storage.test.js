@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { mockLocalStorage } from "./mock-local-storage.js";
 
 describe("mockLocalStorage", () => {

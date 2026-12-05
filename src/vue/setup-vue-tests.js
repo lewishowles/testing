@@ -1,4 +1,4 @@
-import { afterEach, expect } from "vite-plus/test";
+import { afterEach, expect } from "vitest";
 import { cleanupMountedWrappers } from "./create-mount.js";
 import { installDataTestPlugin } from "./data-test-plugin.js";
 import { resetApiMocks } from "./mock-api.js";

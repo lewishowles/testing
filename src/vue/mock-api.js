@@ -1,4 +1,4 @@
-import { vi } from "vite-plus/test";
+import { vi } from "vitest";
 
 // Stands in for the API's `get` method, so tests can set responses and check
 // GET requests.

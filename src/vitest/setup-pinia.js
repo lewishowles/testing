@@ -1,4 +1,4 @@
-import { beforeEach } from "vite-plus/test";
+import { beforeEach } from "vitest";
 import { createPinia, setActivePinia } from "pinia";
 
 /**

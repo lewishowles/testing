@@ -1,4 +1,4 @@
-import { vi } from "vite-plus/test";
+import { vi } from "vitest";
 import { reactive } from "vue";
 
 // The route returned by every mocked useRoute call. setRoute and the after-each

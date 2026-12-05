@@ -1,5 +1,5 @@
 import { config, mount } from "@vue/test-utils";
-import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import { installDataTestPlugin } from "./data-test-plugin.js";
 import { setupVueTests } from "./setup-vue-tests.js";

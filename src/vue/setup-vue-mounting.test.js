@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vitest";
 import { defineComponent, h } from "vue";
 import { createMount } from "./create-mount.js";
 import { setupVueMounting } from "./setup-vue-tests.js";

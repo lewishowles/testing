@@ -7,6 +7,22 @@
 	"ignorePatterns": ["**/.*"],
 	"overrides": [
 		{
+			"files": ["src/**/*.js"],
+			"rules": {
+				"no-restricted-imports": [
+					"error",
+					{
+						"patterns": [
+							{
+								"group": ["vite-plus", "vite-plus/*"],
+								"message": "Import from vitest instead, so the published helpers work in projects without vite-plus."
+							}
+						]
+					}
+				]
+			}
+		},
+		{
 			"files": ["src/playwright/**/*.js"],
 			"env": { "node": true }
 		},

@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vite-plus/test";
+import { describe, expect, test, vi } from "vitest";
 import { createMount, slotSvg } from "./create-mount.js";
 
 // A minimal component stub — CT createMount only needs the reference, not a

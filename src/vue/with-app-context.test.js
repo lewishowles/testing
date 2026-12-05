@@ -1,5 +1,5 @@
 import { useQuery } from "@pinia/colada";
-import { describe, expect, test } from "vite-plus/test";
+import { describe, expect, test } from "vitest";
 import { defineStore, getActivePinia } from "pinia";
 import { inject } from "vue";
 import { withAppContext } from "./with-app-context.js";

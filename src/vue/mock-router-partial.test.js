@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vite-plus/test";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { mockRoute, mockRouter, resetRouterMocks, setRoute } from "./mock-router.js";
 
 // Mocks vue-router the same way as the partial mock example in docs/vue.md.

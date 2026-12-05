@@ -1,4 +1,4 @@
-import { vi } from "vite-plus/test";
+import { vi } from "vitest";
 
 /**
  * Replaces `window.localStorage` with a storage mock whose methods are spies.
