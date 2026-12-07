@@ -7,8 +7,7 @@ Component mounting utilities for Vitest + `@vue/test-utils`.
 - `@vue/test-utils`
 - `pinia`
 - `@pinia/colada`
-
-`vue-router` is needed in a test project that uses the shared router mocks.
+- `vue-router`
 
 ## Exports
 
