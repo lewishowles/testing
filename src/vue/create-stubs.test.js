@@ -5,9 +5,9 @@ import { cleanupMountedWrappers, createMount } from "./create-mount.js";
 import { createStubs } from "./create-stubs.js";
 
 // The child must be a real component for Vue Test Utils to replace it.
-const PageTitle = defineComponent({ name: "PageTitle" });
+const PageTitle = defineComponent({ name: "PageTitle", render: () => null });
 // A default-slot child used to check string entries.
-const UiButton = defineComponent({ name: "UiButton" });
+const UiButton = defineComponent({ name: "UiButton", render: () => null });
 
 // The parent gives each stub slots, props, and an attribute to inspect.
 const Parent = defineComponent({
