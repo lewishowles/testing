@@ -24,8 +24,8 @@ function isPlainObject(value) {
  * ones. Nested plain objects are merged recursively; arrays and other values
  * replace entirely.
  *
- * Used by `createMount` in both `/vue` and `/playwright` to merge default
- * options with per-call overrides without pulling in a runtime dependency.
+ * Used by `/vue`'s `createMount` to merge default options with per-call
+ * overrides without pulling in a runtime dependency.
  *
  * @param  {...object}  sources
  *     Objects to merge, left-to-right.

@@ -8,9 +8,8 @@ import { deepMerge } from "./deep-merge.js";
  * treated as props and wrapped: `{ props: options }`. Otherwise it is returned
  * as-is.
  *
- * Used by `createMount` in both `/vue` and `/playwright` to share the
- * direct-props detection logic while allowing each variant to specify its own
- * set of reserved option keys.
+ * Used by `/vue`'s `createMount` to distinguish direct props from mount
+ * options.
  *
  * @param  {object}  options
  *     The options object passed to the mount function.

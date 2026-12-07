@@ -1,10 +1,10 @@
 # `@lewishowles/testing/playwright`
 
-Playwright config presets and a component test mount helper.
+Playwright config presets and component testing guidance.
 
 ## Requirements
 
-- `@playwright/test`
+- `@playwright/test` 1.65.2 or later
 
 ## Recipes
 
@@ -123,7 +123,7 @@ Returns the absolute path to a `snapshots/` directory, resolved relative to the 
 ```js
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { defineConfig } from "@playwright/experimental-ct-vue";
+import { defineConfig } from "@playwright/test";
 import { snapshotDir } from "@lewishowles/testing/playwright";
 
 const configDir = dirname(fileURLToPath(import.meta.url));
@@ -133,53 +133,60 @@ export default defineConfig({
 });
 ```
 
-### `createMount(component, defaultOptions?)`
+## Component tests with stories
 
-Returns a mount function for a single component in a Playwright component test. Per-test options deep-merge on top of `defaultOptions`.
+The gallery page served by your dev server finds `*.story.*` files and renders a story. The built-in `mount(storyId, props)` fixture in `@playwright/test` opens the project's `baseURL`, calls `window.mount` with the story ID and props, and returns a Locator for the gallery root with `update(props)` and `unmount()` methods.
 
-Pass options as a flat object to treat them as props, or use the full `{ props, slots, global }` shape when you need more control.
+Earlier versions of this package exported `createMount` and `slotSvg` for Playwright's experimental Vue component testing package. Playwright removed the experimental component testing packages after 1.62. To migrate, move slots into a story, with one export per composition. Put plugins and other app-wide setup in the gallery's `window.mount` or a story decorator, and pass plain serialisable props as the second argument to `mount`.
 
-The returned function takes Playwright's `mount` fixture as its first argument, so call it inside a `test` block where `mount` is available.
+Serve a gallery page from your project's dev server. The gallery implements `window.mount({ story, props })` and `window.unmount()` to render into a `#root` element. Point the component test project's `baseURL` at that page. `npx playwright init-skills` installs Playwright's `playwright-component-testing` skill, which can build the gallery; see [Playwright's component testing guide](https://playwright.dev/docs/test-components).
 
 ```js
-import { createMount } from "@lewishowles/testing/playwright";
-import { expect, test } from "@playwright/experimental-ct-vue";
+import { defineConfig, devices } from "@playwright/test";
+import { sharedUse } from "@lewishowles/testing/playwright";
 
-import MyButton from "./my-button.vue";
-
-const mountButton = createMount(MyButton, { props: { label: "Save" } });
-
-test("renders the label", async ({ mount }) => {
-	// Flat object → treated as props
-	const component = await mountButton(mount, { label: "Delete" });
-
-	await expect(component).toContainText("Delete");
-});
-
-test("uses default props", async ({ mount }) => {
-	const component = await mountButton(mount);
-
-	await expect(component).toContainText("Save");
+export default defineConfig({
+	projects: [
+		{
+			name: "components",
+			testDir: "./tests/components",
+			use: {
+				...devices["Desktop Chrome"],
+				...sharedUse,
+				baseURL: "http://localhost:5173/playwright/gallery/index.html",
+				serviceWorkers: "block",
+				reuseContext: true,
+			},
+		},
+	],
+	webServer: {
+		command: "npm run dev",
+		url: "http://localhost:5173/playwright/gallery/index.html",
+		reuseExistingServer: !process.env.CI,
+	},
 });
 ```
 
-### `slotSvg`
-
-A minimal SVG string for use in slot tests. Playwright CT's slot API only accepts strings, not component references, so this provides a valid placeholder where an icon or image slot is required.
+For a Vue component, export a story beside the component:
 
 ```js
-import { createMount, slotSvg } from "@lewishowles/testing/playwright";
-import { expect, test } from "@playwright/experimental-ct-vue";
+// src/components/my-button.story.js
+import { defineComponent, h } from "vue";
+import MyButton from "./my-button.vue";
 
-import IconButton from "./icon-button.vue";
+export const Save = defineComponent(() => () => h(MyButton, { label: "Save" }));
+```
 
-const mount = createMount(IconButton);
+The story ID is the file path under `src/` without the `.story.*` extension, followed by the export name: `components/my-button/Save`.
 
-test("renders with an icon slot", async ({ mount: mountFn }) => {
-	const component = await mount(mountFn, {
-		slots: { icon: slotSvg },
-	});
+Mount it by its story ID in a component test:
 
-	await expect(component).toBeVisible();
+```js
+import { expect, test } from "@playwright/test";
+
+test("shows the save button", async ({ mount }) => {
+	const component = await mount("components/my-button/Save");
+
+	await expect(component.getByRole("button", { name: "Save" })).toBeVisible();
 });
 ```
