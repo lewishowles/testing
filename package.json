@@ -39,13 +39,11 @@
 	},
 	"scripts": {
 		"check": "vp check --fix",
-		"check:size": "pkg-checks size . --config quality.config.json",
 		"lint": "vp check",
 		"test:unit": "vp test run"
 	},
 	"devDependencies": {
 		"@lewishowles/lint-config": "^0.9.1",
-		"@lewishowles/pkg-checks": "^0.2.4",
 		"@pinia/colada": "^2.0.0",
 		"@playwright/test": "^1.65.2",
 		"@stylistic/eslint-plugin": "^6.1.0",
