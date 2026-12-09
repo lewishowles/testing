@@ -24,6 +24,10 @@
 			"types": "./src/playwright/index.d.ts",
 			"default": "./src/playwright/index.js"
 		},
+		"./playwright/gallery": {
+			"types": "./src/playwright/gallery.d.ts",
+			"default": "./src/playwright/gallery.js"
+		},
 		"./vitest": {
 			"types": "./src/vitest/index.d.ts",
 			"default": "./src/vitest/index.js"
