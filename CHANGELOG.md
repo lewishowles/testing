@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.0 — 2026-12-09
+
+### Removed
+
+- `createMount` and `slotSvg` are no longer exported from `@lewishowles/testing/playwright`. Playwright says its experimental component testing packages will no longer be updated; version 1.62 introduced stories as the replacement. Uninstall `@playwright/experimental-ct-vue` and remove its separate component test config if you have one.
+
+Before: `const mountButton = createMount(Button, { label: "Save" })` set the default, then `mountButton(mount, { label: "Cancel" })` mounted the component.
+
+After: put `src/components/button/Button.story.vue` beside `Button.vue`, set the default with `defineProps({ label: { type: String, default: "Save" } })` and render `<Button :label="props.label" />`, then call `mount("components/button/Button", { label: "Cancel" })`. The story ID drops the leading `src/` and `.story.vue` suffix. Serve the stories with `createStoryGallery`; see the [Playwright guide](docs/playwright.md) for the gallery setup.
+
+A story is an ordinary Vue component, so put the icon component or SVG directly in its template instead of using `slotSvg`.
+
+### Changed
+
+- The required `vitest` peer range is now `^5.1.2` (previously `*`).
+- The required `@vue/test-utils` peer range is now `^2.6.0` (previously `^2.4.11`).
+- The required `@playwright/test` peer range is now `^1.65.2` (previously `^1.0.0`).
+- The required `pinia` peer range is now `^4.1.0` (previously `^3.0.4`).
+- The required `@pinia/colada` peer range is now `^2.0.0` (previously `^1.3.1`).
+- `vue-router` is now a required peer dependency at `^5.6.1`.
+
+### Added
+
+- `createStoryGallery` is available from the new `@lewishowles/testing/playwright/gallery` subpath to serve `.story.vue` files for Playwright component tests. It needs Vite to resolve `import.meta.glob`.
+
 ## 1.3.1 — 2026-10-20
 
 ### Documentation
