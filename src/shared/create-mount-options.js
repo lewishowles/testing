@@ -1,5 +1,9 @@
 import { deepMerge } from "./deep-merge.js";
 
+// The top-level keys of a full createMount options object. An object with none
+// of them is treated as direct props.
+const reservedKeys = ["props", "slots", "global", "attrs", "stubs"];
+
 /**
  * Normalises mount options by detecting whether the given object is a direct
  * props shorthand or a full options object.
@@ -13,18 +17,16 @@ import { deepMerge } from "./deep-merge.js";
  *
  * @param  {object}  options
  *     The options object passed to the mount function.
- * @param  {string[]}  reservedKeys
- *     Keys that indicate a full options object rather than direct props.
  * @returns  {object}
  *     The normalised options, with direct props wrapped if needed.
  * @example
- * normaliseMountOptions({ label: "hi" }, ["props", "slots", "global"]);
+ * normaliseMountOptions({ label: "hi" });
  * // → { props: { label: "hi" } }
  *
- * normaliseMountOptions({ props: { label: "hi" } }, ["props", "slots", "global"]);
+ * normaliseMountOptions({ props: { label: "hi" } });
  * // → { props: { label: "hi" } }
  */
-export function normaliseMountOptions(options, reservedKeys) {
+export function normaliseMountOptions(options) {
 	// True when the object has none of the reserved keys, so it holds props
 	// only.
 	const isDirectProps = reservedKeys.every((key) => !Object.hasOwn(options, key));

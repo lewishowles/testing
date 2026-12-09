@@ -52,13 +52,7 @@ export function createMount(component, defaultOptions = {}, mountFunction = shal
 	 */
 	return function (options = {}) {
 		// This mount's options, with a props-only object moved under `props`.
-		const providedOptions = normaliseMountOptions(options, [
-			"props",
-			"slots",
-			"global",
-			"attrs",
-			"stubs",
-		]);
+		const providedOptions = normaliseMountOptions(options);
 
 		// The wrapper tracked for cleanup after the test.
 		const wrapper = mountFunction(
