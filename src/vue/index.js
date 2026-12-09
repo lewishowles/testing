@@ -20,5 +20,5 @@ export {
 } from "./create-mount.js";
 export { mockRoute, mockRouter, mockRouterModule, setRoute } from "./mock-router.js";
 export { createStubs } from "./create-stubs.js";
-export { setupVueMounting, setupVueTests } from "./setup-vue-tests.js";
+export { setupVueTests } from "./setup-vue-tests.js";
 export { withAppContext } from "./with-app-context.js";

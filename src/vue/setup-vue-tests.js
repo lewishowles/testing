@@ -24,13 +24,3 @@ export function setupVueTests() {
 		resetRouterMocks();
 	});
 }
-
-/**
- * The earlier name for `setupVueTests`, kept so existing setup files keep
- * working until the next major release.
- *
- * @deprecated Use setupVueTests instead.
- */
-export function setupVueMounting() {
-	setupVueTests();
-}

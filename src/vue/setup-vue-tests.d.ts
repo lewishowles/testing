@@ -11,11 +11,3 @@ import "./wrapper-matchers.js";
  * Call once in the project's Vitest setup file.
  */
 export declare function setupVueTests(): void;
-
-/**
- * The earlier name for `setupVueTests`, kept so existing setup files keep
- * working until the next major release.
- *
- * @deprecated Use setupVueTests instead.
- */
-export declare function setupVueMounting(): void;

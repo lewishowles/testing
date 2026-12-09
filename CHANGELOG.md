@@ -4,6 +4,8 @@
 
 ### Removed
 
+- `setupVueMounting` is no longer exported from `@lewishowles/testing/vue`. Call `setupVueTests` instead.
+
 - `createMount` and `slotSvg` are no longer exported from `@lewishowles/testing/playwright`. Playwright says its experimental component testing packages will no longer be updated; version 1.62 introduced stories as the replacement. Uninstall `@playwright/experimental-ct-vue` and remove its separate component test config if you have one.
 
 Before: `const mountButton = createMount(Button, { label: "Save" })` set the default, then `mountButton(mount, { label: "Cancel" })` mounted the component.

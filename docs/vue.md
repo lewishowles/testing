@@ -15,7 +15,7 @@ Component mounting utilities for Vitest + `@vue/test-utils`.
 
 Adds `getByData(name)` and `getAllByData(name)` to Vue Test Utils component and element wrappers, registers `toExist()` and `toHaveAttribute(name, value?)` with Vitest, and unmounts tracked wrappers and resets the shared API mocks after each test.
 
-Call it once in your project's Vitest setup file, such as `test/unit/setup.js`. List that file in `test.setupFiles` so Vitest loads it before each test file. `setupVueMounting()` remains available as a deprecated alias.
+Call it once in your project's Vitest setup file, such as `test/unit/setup.js`. List that file in `test.setupFiles` so Vitest loads it before each test file.
 
 ```js
 // vitest.config.js
