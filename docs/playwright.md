@@ -5,6 +5,8 @@ Playwright config presets and component testing guidance.
 ## Requirements
 
 - `@playwright/test` 1.65.2 or later
+- Vite for `import.meta.glob`
+- Vue
 
 ## Recipes
 
@@ -135,11 +137,59 @@ export default defineConfig({
 
 ## Component tests with stories
 
-The gallery page served by your dev server finds `*.story.*` files and renders a story. The built-in `mount(storyId, props)` fixture in `@playwright/test` opens the project's `baseURL`, calls `window.mount` with the story ID and props, and returns a Locator for the gallery root with `update(props)` and `unmount()` methods.
+Write one Vue component per `.story.vue` file beside the component it shows. The story's default export is the component to mount. For example, `src/components/button/Button.story.vue` has the story ID `components/button/Button`: remove the leading `src/` and the `.story.vue` suffix.
 
-Earlier versions of this package exported `createMount` and `slotSvg` for Playwright's experimental Vue component testing package. Playwright removed the experimental component testing packages after 1.62. To migrate, move slots into a story, with one export per composition. Put plugins and other app-wide setup in the gallery's `window.mount` or a story decorator, and pass plain serialisable props as the second argument to `mount`.
+```vue
+<!-- src/components/button/Button.story.vue -->
+<script setup>
+import Button from "./Button.vue";
 
-Serve a gallery page from your project's dev server. The gallery implements `window.mount({ story, props })` and `window.unmount()` to render into a `#root` element. Point the component test project's `baseURL` at that page. `npx playwright init-skills` installs Playwright's `playwright-component-testing` skill, which can build the gallery; see [Playwright's component testing guide](https://playwright.dev/docs/test-components).
+const props = defineProps({
+	label: { type: String, default: "Save" },
+});
+</script>
+
+<template>
+	<Button :label="props.label" />
+</template>
+```
+
+Serve a gallery page from your project's dev server. For a Vite project, place these two files under `playwright/gallery/` at the project root. The HTML page needs an element with ID `root`:
+
+```html
+<!-- playwright/gallery/index.html -->
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Component gallery</title>
+	</head>
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/playwright/gallery/gallery.js"></script>
+	</body>
+</html>
+```
+
+Call `createStoryGallery` in the project, where Vite can resolve `import.meta.glob`. Pass lazy loaders for the story files under `/src/`. The optional `setup(app)` runs before each new gallery app mounts; use it for plugins and other app-wide setup. Import any CSS the stories need in this file.
+
+```js
+// playwright/gallery/gallery.js
+import "/src/style.css";
+import { createPinia } from "pinia";
+import { createStoryGallery } from "@lewishowles/testing/playwright/gallery";
+
+createStoryGallery(import.meta.glob("/src/**/*.story.vue"), {
+	setup(app) {
+		app.use(createPinia());
+	},
+});
+```
+
+If stories need a router, create and install it inside `setup` too. Create Pinia and the router there so a new gallery app receives new instances after unmount. `setup` may be asynchronous.
+
+Point Playwright's `baseURL` and dev server at the gallery page. The built-in `mount(storyId, props)` fixture opens that page and returns a Locator with `update(props)` and `unmount()` methods:
 
 ```js
 import { defineConfig, devices } from "@playwright/test";
@@ -167,26 +217,30 @@ export default defineConfig({
 });
 ```
 
-For a Vue component, export a story beside the component:
+For more on the mount fixture, see [Playwright's component testing guide](https://playwright.dev/docs/test-components).
 
-```js
-// src/components/my-button.story.js
-import { defineComponent, h } from "vue";
-import MyButton from "./my-button.vue";
-
-export const Save = defineComponent(() => () => h(MyButton, { label: "Save" }));
-```
-
-The story ID is the file path under `src/` without the `.story.*` extension, followed by the export name: `components/my-button/Save`.
-
-Mount it by its story ID in a component test:
+Mount the story by its path-derived ID. Pass plain serialisable props as the second argument to `mount`:
 
 ```js
 import { expect, test } from "@playwright/test";
 
 test("shows the save button", async ({ mount }) => {
-	const component = await mount("components/my-button/Save");
+	const component = await mount("components/button/Button", { label: "Save" });
 
 	await expect(component.getByRole("button", { name: "Save" })).toBeVisible();
 });
 ```
+
+The gallery keeps the Vue app until the test unmounts it:
+
+| Action                                                | Story component             | Gallery app                 |
+| ----------------------------------------------------- | --------------------------- | --------------------------- |
+| First mount                                           | Created                     | Created; `setup` runs       |
+| Mount the same story again, including `update(props)` | Kept; props update in place | Kept                        |
+| Mount another story                                   | Replaced                    | Kept                        |
+| `unmount()`                                           | Removed                     | Removed                     |
+| Mount after unmount                                   | Created                     | Created; `setup` runs again |
+
+Component state survives an update to the same story. Pinia store and router state carry over when another story is mounted in the same app. Unmount before mounting again when a test needs fresh app state.
+
+An unknown story ID rejects the mount with `Unknown component story: <story ID>`, for example `Unknown component story: components/button/Missing`. If the gallery page has no `#root` element, `createStoryGallery` throws `The component gallery needs a #root element.`
