@@ -189,11 +189,16 @@ createStoryGallery(import.meta.glob("/src/**/*.story.vue"), {
 
 If stories need a router, create and install it inside `setup` too. Create Pinia and the router there so a new gallery app receives new instances after unmount. `setup` may be asynchronous.
 
-Point Playwright's `baseURL` and dev server at the gallery page. The built-in `mount(storyId, props)` fixture opens that page and returns a Locator with `update(props)` and `unmount()` methods:
+Point Playwright's `baseURL` and dev server at the gallery page. Give the tests their own port, so they never open another project that is already running on Vite's default port, 5173. If the test port is taken, the run stops with an error. The built-in `mount(storyId, props)` fixture opens that page and returns a Locator with `update(props)` and `unmount()` methods:
 
 ```js
 import { defineConfig, devices } from "@playwright/test";
 import { sharedUse } from "@lewishowles/testing/playwright";
+
+// Port used only by the tests' dev server.
+const testServerPort = 5199;
+// Gallery page that the tests open.
+const galleryUrl = `http://localhost:${testServerPort}/playwright/gallery/index.html`;
 
 export default defineConfig({
 	projects: [
@@ -203,19 +208,21 @@ export default defineConfig({
 			use: {
 				...devices["Desktop Chrome"],
 				...sharedUse,
-				baseURL: "http://localhost:5173/playwright/gallery/index.html",
+				baseURL: galleryUrl,
 				serviceWorkers: "block",
 				reuseContext: true,
 			},
 		},
 	],
 	webServer: {
-		command: "npm run dev",
-		url: "http://localhost:5173/playwright/gallery/index.html",
-		reuseExistingServer: !process.env.CI,
+		command: `npm run dev -- --port ${testServerPort} --strictPort`,
+		url: galleryUrl,
+		reuseExistingServer: false,
 	},
 });
 ```
+
+Some Vite versions refuse to start a second dev server for the same project. If yours does, add `--bypass-lock` to the command so the tests can run while your own dev server is open.
 
 For more on the mount fixture, see [Playwright's component testing guide](https://playwright.dev/docs/test-components).
 
